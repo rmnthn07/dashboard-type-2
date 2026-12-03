@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Global tokens. --sbw / --lbl are tweened by GSAP to expand the     */
+/*  sidebar: --sbw = sidebar width, --lbl = label visibility (0 → 1). */
+/* ------------------------------------------------------------------ */
+:root {
+  --sbw: 64px;
+  --lbl: 0;
+  /* Drop a photo in /public and point this at it, e.g. url(/bg.jpg) */
+  --scene-image: none;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0c0807;
+}
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  color: #1c1210;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------ Scene ------------------------------ */
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  background-image: var(--scene-image),
+    radial-gradient(60% 70% at 88% 18%, rgba(255, 246, 236, 0.95) 0%, rgba(255, 246, 236, 0) 60%),
+    radial-gradient(45% 60% at 50% 100%, rgba(120, 78, 52, 0.9) 0%, rgba(120, 78, 52, 0) 70%),
+    radial-gradient(50% 55% at 28% 40%, rgba(196, 128, 92, 0.75) 0%, rgba(196, 128, 92, 0) 70%),
+    linear-gradient(100deg, #1d1612 0%, #4a3328 22%, #9b6c52 48%, #d7b79d 78%, #efe2d3 100%);
+  background-size: cover;
+  background-position: center;
+}
+.scene-bg::after {
+  /* soft vertical "shelf" slats to hint the room behind the glass */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 120px);
+  mix-blend-mode: multiply;
+}
+
+/* ------------------------------ Glass ------------------------------ */
+.glass-main {
+  background: linear-gradient(180deg, rgba(236, 202, 184, 0.62) 0%, rgba(208, 160, 140, 0.5) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 40px 90px -30px rgba(60, 24, 12, 0.55);
+  backdrop-filter: blur(34px) saturate(1.2);
+  -webkit-backdrop-filter: blur(34px) saturate(1.2);
+}
+.glass-sidebar {
+  background: linear-gradient(180deg, rgba(178, 100, 82, 0.84) 0%, rgba(158, 84, 66, 0.88) 55%, rgba(132, 66, 50, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 40px 80px -30px rgba(50, 18, 8, 0.65);
+  backdrop-filter: blur(30px) saturate(1.2);
+  -webkit-backdrop-filter: blur(30px) saturate(1.2);
+  color: rgba(255, 255, 255, 0.92);
+}
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 247, 242, 0.66) 0%, rgba(238, 206, 192, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 22px 44px -22px rgba(96, 42, 26, 0.38);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+.glass-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 22px -14px rgba(96, 42, 26, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.coral-card {
+  color: #fff;
+  background: radial-gradient(120% 130% at 12% 0%, #f2705a 0%, #e5543d 42%, #c93d2a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 28px 50px -24px rgba(170, 40, 20, 0.7);
+}
+.coral-card::before {
+  /* top-left sheen */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 20% 0%, rgba(255, 255, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+/* --------------------------- Intro overlay -------------------------- */
+.intro-overlay {
+  --r: 0px;
+  --f: 90px;
+  background: radial-gradient(40% 40% at 50% 46%, rgba(120, 52, 30, 0.35) 0%, transparent 70%),
+    rgba(12, 8, 7, 0.96);
+  backdrop-filter: blur(34px);
+  -webkit-backdrop-filter: blur(34px);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r) - var(--f)), #000 var(--r));
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r) - var(--f)), #000 var(--r));
+}
+
+/* ------------------------------ Sidebar ----------------------------- */
+.rail-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transform: translateX(-4px);
+}
+.group:hover > .rail-tip {
+  opacity: calc(1 - var(--lbl));
+  transform: translateX(0);
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ----------------------------- Scrollbar ---------------------------- */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(70, 30, 20, 0.35) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(70, 30, 20, 0.3);
+  border-radius: 999px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+  }
+}
